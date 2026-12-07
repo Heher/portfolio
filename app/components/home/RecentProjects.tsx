@@ -49,7 +49,7 @@ export default function RecentProjects() {
                   height={77}
                   loading="lazy"
                   className="
-                    h-[34px]
+                    h-[34px] w-auto
                     sm:h-[42px]
                   "
                 />
@@ -60,7 +60,7 @@ export default function RecentProjects() {
                   height={63}
                   loading="lazy"
                   className="
-                    h-[18px]
+                    h-[18px] w-auto
                     sm:h-[20px]
                   "
                 />
@@ -72,7 +72,7 @@ export default function RecentProjects() {
                 height={394}
                 loading="lazy"
                 className="
-                  absolute right-0 bottom-0 h-[240px] rounded-br-lg
+                  absolute right-0 bottom-0 h-[240px] w-auto rounded-br-lg
                   sm:h-[280px]
                 "
               />
