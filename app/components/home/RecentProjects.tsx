@@ -44,6 +44,10 @@ export default function RecentProjects() {
               <div className="absolute top-5 left-3 flex items-center gap-2">
                 <img
                   src="/images/globedraft-logo.png"
+                  alt=""
+                  width={83}
+                  height={77}
+                  loading="lazy"
                   className="
                     h-[34px]
                     sm:h-[42px]
@@ -51,6 +55,10 @@ export default function RecentProjects() {
                 />
                 <img
                   src="/images/globedraft-text.png"
+                  alt="GlobeDraft"
+                  width={399}
+                  height={63}
+                  loading="lazy"
                   className="
                     h-[18px]
                     sm:h-[20px]
@@ -58,7 +66,11 @@ export default function RecentProjects() {
                 />
               </div>
               <img
-                src="/images/globedraft-globe.png"
+                src="/images/globedraft-globe.webp"
+                alt=""
+                width={514}
+                height={394}
+                loading="lazy"
                 className="
                   absolute right-0 bottom-0 h-[240px] rounded-br-lg
                   sm:h-[280px]

@@ -38,6 +38,9 @@ export default function IndexHeader() {
             <img
               src="/images/header.webp"
               alt=""
+              width={1540}
+              height={748}
+              fetchPriority="high"
               className="
                 relative z-0 -ml-5 w-full
                 sm:max-lg:-ml-10
