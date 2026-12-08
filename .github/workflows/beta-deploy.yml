@@ -30,7 +30,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: latest
+          # pnpm version comes from packageManager in package.json
           run_install: true
 
       - name: Install Fly.io CLI
