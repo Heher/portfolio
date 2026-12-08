@@ -47,7 +47,9 @@ export default function UILink({ url, title, image, className, headerClassName, 
           <ArrowLeft className="size-4.5 rotate-180" />
         </h2>
         <img
-          src={`./demos/${image}`}
+          src={`/demos/${image}`}
+          alt=""
+          loading="lazy"
           className="
             h-22 justify-self-center opacity-50
             sm:h-34

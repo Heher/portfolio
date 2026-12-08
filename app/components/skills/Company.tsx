@@ -35,7 +35,7 @@ export default function Company({
           <span className={cn(`absolute top-1/2 left-1/2 z-2 size-3 -translate-1/2 rounded-full bg-[oklch(0.6711_0.015_258.36)] transition-colors`, selected && `bg-name`)} />
         </div>
         <div className={cn(`flex gap-5 opacity-40 transition-opacity`, selected && `opacity-100`)}>
-          <img src={companyLogos[info.slug]} alt={`${info.name} logo`} className="h-8" />
+          <img src={companyLogos[info.slug]} alt={`${info.name} logo`} className="h-8" loading="lazy" />
           <div>
             <h3 className="
               text-xl leading-none font-semibold

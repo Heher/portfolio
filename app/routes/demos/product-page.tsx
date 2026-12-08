@@ -3,6 +3,12 @@ import { ClientOnly } from '@/app/components/ClientOnly';
 import { MainHeader, UIPageBody } from '@/app/components/demos/components';
 import Header from '@/app/components/demos/Header';
 
+import type { Route } from './+types/product-page';
+
+export const links: Route.LinksFunction = () => [
+  { href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Fraunces:opsz,wght@9..144,600&display=swap', rel: 'stylesheet' },
+];
+
 // export async function loader() {
 //   const tableData = createTableData(10);
 
