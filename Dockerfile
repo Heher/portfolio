@@ -54,16 +54,12 @@
 # EXPOSE 3000
 # CMD [ "pnpm", "run", "start" ]
 
-
-
-
-
-
-
+# pnpm version for every stage below; keep in step with CI (pnpm/action-setup)
+ARG PNPM_VERSION=12.26.0
 
 FROM node:24-alpine AS development-dependencies-env
 # Install pnpm
-ARG PNPM_VERSION=10.28.0
+ARG PNPM_VERSION
 RUN npm install -g pnpm@$PNPM_VERSION
 
 COPY . /app
@@ -72,7 +68,7 @@ RUN pnpm install --frozen-lockfile
 
 FROM node:24-alpine AS production-dependencies-env
 # Install pnpm
-ARG PNPM_VERSION=10.28.0
+ARG PNPM_VERSION
 RUN npm install -g pnpm@$PNPM_VERSION
 
 COPY ./package.json pnpm-lock.yaml /app/
@@ -81,7 +77,7 @@ RUN pnpm install --frozen-lockfile --prod
 
 FROM node:24-alpine AS build-env
 # Install pnpm
-ARG PNPM_VERSION=10.28.0
+ARG PNPM_VERSION
 RUN npm install -g pnpm@$PNPM_VERSION
 
 COPY . /app/
@@ -91,7 +87,7 @@ RUN pnpm run build
 
 FROM node:24-alpine
 # Install pnpm
-ARG PNPM_VERSION=10.28.0
+ARG PNPM_VERSION
 RUN npm install -g pnpm@$PNPM_VERSION
 
 COPY ./package.json pnpm-lock.yaml server.mjs /app/
