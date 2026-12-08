@@ -54,49 +54,27 @@
 # EXPOSE 3000
 # CMD [ "pnpm", "run", "start" ]
 
-
-
-
-
-
-
-
-FROM node:24-alpine AS development-dependencies-env
-# Install pnpm
-ARG PNPM_VERSION=10.28.0
-RUN npm install -g pnpm@$PNPM_VERSION
-
-COPY . /app
+# Shared base: installs the pnpm version named by packageManager in package.json
+FROM node:24-alpine AS base
 WORKDIR /app
+COPY package.json ./
+RUN npm install -g "$(node -p "require('./package.json').packageManager")"
+
+FROM base AS development-dependencies-env
+COPY . /app
 RUN pnpm install --frozen-lockfile
 
-FROM node:24-alpine AS production-dependencies-env
-# Install pnpm
-ARG PNPM_VERSION=10.28.0
-RUN npm install -g pnpm@$PNPM_VERSION
-
+FROM base AS production-dependencies-env
 COPY ./package.json pnpm-lock.yaml /app/
-WORKDIR /app
 RUN pnpm install --frozen-lockfile --prod
 
-FROM node:24-alpine AS build-env
-# Install pnpm
-ARG PNPM_VERSION=10.28.0
-RUN npm install -g pnpm@$PNPM_VERSION
-
+FROM base AS build-env
 COPY . /app/
 COPY --from=development-dependencies-env /app/node_modules /app/node_modules
-WORKDIR /app
 RUN pnpm run build
 
-FROM node:24-alpine
-# Install pnpm
-ARG PNPM_VERSION=10.28.0
-RUN npm install -g pnpm@$PNPM_VERSION
-
+FROM base
 COPY ./package.json pnpm-lock.yaml server.mjs /app/
 COPY --from=production-dependencies-env /app/node_modules /app/node_modules
 COPY --from=build-env /app/build /app/build
-WORKDIR /app
 CMD ["pnpm", "run", "start"]
-

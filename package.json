@@ -5,6 +5,7 @@
   "description": "",
   "license": "",
   "sideEffects": false,
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=20.0.0"
   },
