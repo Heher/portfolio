@@ -38,6 +38,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       previous: ${{ steps.version.outputs.previous }}
       sha: ${{ steps.merge.outputs.sha }}
+      ship: ${{ steps.check.outputs.ship }}
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -69,13 +70,16 @@ jobs:
           echo "previous=$previous" >> "$GITHUB_OUTPUT"
 
       - name: Check there is something to release
+        id: check
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           ahead=$(git rev-list --count origin/main..origin/beta)
           if [ "$ahead" -eq 0 ]; then
-            echo "::error::beta has no commits that main doesn't have"
-            exit 1
+            echo "::notice::Nothing to release: beta has no commits that main doesn't have"
+            echo "Nothing to release: beta has no commits that main doesn't have." >> "$GITHUB_STEP_SUMMARY"
+            echo "ship=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           if git ls-remote --exit-code --heads origin "release-$VERSION" >/dev/null; then
             echo "::error::Branch release-$VERSION already exists"
@@ -93,10 +97,11 @@ jobs:
             git log --format='- %s' origin/main..origin/beta
           } >> "$GITHUB_STEP_SUMMARY"
           cat "$GITHUB_STEP_SUMMARY"
+          echo "ship=true" >> "$GITHUB_OUTPUT"
 
       - name: Cut branch, open and merge release PR
         id: merge
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && steps.check.outputs.ship == 'true' }}
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
@@ -122,7 +127,7 @@ jobs:
 
   deploy:
     needs: prepare
-    if: ${{ !inputs.dry_run }}
+    if: ${{ !inputs.dry_run && needs.prepare.outputs.ship == 'true' }}
     permissions:
       id-token: write
       contents: read
@@ -133,7 +138,7 @@ jobs:
 
   release:
     needs: [prepare, deploy]
-    if: ${{ !inputs.dry_run }}
+    if: ${{ !inputs.dry_run && needs.prepare.outputs.ship == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write # create the tag and release
