@@ -1,0 +1,155 @@
+name: Release
+
+# Ships beta to production:
+#   1. cuts release-x.y.z from beta
+#   2. opens "Release x.y.z" into main and merges it with a merge commit
+#   3. deploys prod (via prod-deploy.yml)
+#   4. creates the vx.y.z GitHub release with generated notes
+#
+# Run from the Actions tab or: gh workflow run release.yml -f bump=patch
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      dry_run:
+        description: Only print the plan; change nothing
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the release branch, merge into main
+      pull-requests: write # open and merge the release PR
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      previous: ${{ steps.version.outputs.previous }}
+      sha: ${{ steps.merge.outputs.sha }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Checkout beta
+        uses: actions/checkout@v6
+        with:
+          ref: beta
+          fetch-depth: 0
+
+      - name: Compute next version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          previous=$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1)
+          if [ -z "$previous" ]; then
+            echo "::error::No vX.Y.Z tag found to bump from"
+            exit 1
+          fi
+          IFS=. read -r major minor patch <<< "${previous#v}"
+          case "$BUMP" in
+            major) major=$((major + 1)); minor=0; patch=0 ;;
+            minor) minor=$((minor + 1)); patch=0 ;;
+            patch) patch=$((patch + 1)) ;;
+          esac
+          version="$major.$minor.$patch"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+
+      - name: Check there is something to release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          ahead=$(git rev-list --count origin/main..origin/beta)
+          if [ "$ahead" -eq 0 ]; then
+            echo "::error::beta has no commits that main doesn't have"
+            exit 1
+          fi
+          if git ls-remote --exit-code --heads origin "release-$VERSION" >/dev/null; then
+            echo "::error::Branch release-$VERSION already exists"
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+            echo "::error::Tag v$VERSION already exists"
+            exit 1
+          fi
+          {
+            echo "### Release $VERSION (from ${{ steps.version.outputs.previous }})"
+            echo
+            echo "Commits in beta not yet in main:"
+            echo
+            git log --format='- %s' origin/main..origin/beta
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+
+      - name: Cut branch, open and merge release PR
+        id: merge
+        if: ${{ !inputs.dry_run }}
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          branch="release-$VERSION"
+          git push origin "origin/beta:refs/heads/$branch"
+          gh pr create --base main --head "$branch" --title "Release $VERSION" --body ""
+
+          # GitHub computes mergeability asynchronously right after the PR is created
+          for attempt in 1 2 3 4 5 6; do
+            if gh pr merge "$branch" --merge; then
+              break
+            fi
+            if [ "$attempt" -eq 6 ]; then
+              echo "::error::Could not merge $branch into main"
+              exit 1
+            fi
+            sleep 10
+          done
+
+          sha=$(gh pr view "$branch" --json mergeCommit --jq '.mergeCommit.oid')
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Merged $branch into main at $sha" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: prepare
+    if: ${{ !inputs.dry_run }}
+    permissions:
+      id-token: write
+      contents: read
+    uses: ./.github/workflows/prod-deploy.yml
+    with:
+      ref: ${{ needs.prepare.outputs.sha }}
+    secrets: inherit
+
+  release:
+    needs: [prepare, deploy]
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the tag and release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create GitHub release
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          PREVIOUS: ${{ needs.prepare.outputs.previous }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+        run: |
+          gh release create "v$VERSION" \
+            --target "$SHA" \
+            --title "v$VERSION" \
+            --generate-notes \
+            --notes-start-tag "$PREVIOUS"
+          echo "Released [v$VERSION](${{ github.server_url }}/${{ github.repository }}/releases/tag/v$VERSION)" >> "$GITHUB_STEP_SUMMARY"
