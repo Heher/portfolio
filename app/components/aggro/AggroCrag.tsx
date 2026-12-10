@@ -1,4 +1,4 @@
-import type { Group, Material, Mesh } from 'three';
+import type { Group, Mesh } from 'three';
 import type { GLTF } from 'three-stdlib';
 
 import { useGLTF } from '@react-three/drei';
@@ -15,20 +15,22 @@ type AggroCragProps = {
   scale?: number;
 };
 
+// Meshopt-compressed; drei's useGLTF decodes it with the bundled MeshoptDecoder.
+const MODEL_URL = '/gltf/aggro2/aggro.glb';
+
 type AggroCragGLTF = GLTF & {
   nodes: {
     Base: Mesh;
     Rock: Mesh;
-    Logo: Mesh;
-  };
-  materials: {
-    Material_0: Material;
+    // One child mesh per logo color.
+    Logo: Group;
   };
 };
 
 export default function AggroCrag({ scale = 1 }: AggroCragProps) {
   const ref = useRef<Group | null>(null);
-  const { nodes, materials } = useGLTF('/gltf/aggro2/aggro3.gltf') as unknown as AggroCragGLTF;
+  const { nodes } = useGLTF(MODEL_URL) as unknown as AggroCragGLTF;
+  const logoMeshes = nodes.Logo.children.filter((child): child is Mesh => (child as Mesh).isMesh);
 
   useFrame((state) => {
     if (!ref.current) {
@@ -42,7 +44,7 @@ export default function AggroCrag({ scale = 1 }: AggroCragProps) {
     <group ref={ref} scale={scale} rotation={[0, Math.PI / 2, 0.15, 'ZXY']} position-y={-0.44}>
       <Base geometry={nodes.Base.geometry} />
       <Rock geometry={nodes.Rock.geometry} />
-      <Logo geometry={nodes.Logo.geometry} material={materials.Material_0} />
+      <Logo meshes={logoMeshes} />
     </group>
   );
 }
