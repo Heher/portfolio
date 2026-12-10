@@ -1,9 +1,9 @@
-import type { Mesh } from 'three';
+import type { Mesh, Vector3 } from 'three';
 
-// The logo is split into one mesh per color (yellow, black, white), each with its own material.
-export default function Logo({ meshes }: { meshes: Mesh[] }) {
+// The logo is split into one mesh per color (yellow, black, white, orange), each with its own material.
+export default function Logo({ meshes, position }: { meshes: Mesh[]; position: Vector3 }) {
   return (
-    <group dispose={null} position={[-0.257, 0.197, -0.033]} rotation={[0, -1.57, 0]}>
+    <group dispose={null} position={position}>
       {meshes.map(mesh => (
         <mesh
           key={mesh.uuid}

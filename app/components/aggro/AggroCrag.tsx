@@ -1,4 +1,4 @@
-import type { Group, Mesh } from 'three';
+import type { Group, Material, Mesh, MeshStandardMaterial } from 'three';
 import type { GLTF } from 'three-stdlib';
 
 import { useGLTF } from '@react-three/drei';
@@ -16,7 +16,12 @@ type AggroCragProps = {
 };
 
 // Meshopt-compressed; drei's useGLTF decodes it with the bundled MeshoptDecoder.
+// Modeled at real-world size (~50 cm tall) with the base's bottom-center at the origin,
+// so each part's position comes from the file.
 const MODEL_URL = '/gltf/aggro2/aggro.glb';
+
+// Scales the real-world model up to the ~1.1 unit height the canvas camera is framed for.
+const DISPLAY_SCALE = 2.2;
 
 type AggroCragGLTF = GLTF & {
   nodes: {
@@ -41,10 +46,10 @@ export default function AggroCrag({ scale = 1 }: AggroCragProps) {
   });
 
   return (
-    <group ref={ref} scale={scale} rotation={[0, Math.PI / 2, 0.15, 'ZXY']} position-y={-0.44}>
-      <Base geometry={nodes.Base.geometry} />
-      <Rock geometry={nodes.Rock.geometry} />
-      <Logo meshes={logoMeshes} />
+    <group ref={ref} scale={scale * DISPLAY_SCALE} rotation={[0, Math.PI / 2, 0.15, 'ZXY']} position-y={-0.436}>
+      <Base geometry={nodes.Base.geometry} material={nodes.Base.material as Material} position={nodes.Base.position} />
+      <Rock geometry={nodes.Rock.geometry} material={nodes.Rock.material as MeshStandardMaterial} position={nodes.Rock.position} />
+      <Logo meshes={logoMeshes} position={nodes.Logo.position} />
     </group>
   );
 }
