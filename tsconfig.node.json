@@ -9,5 +9,5 @@
     "types": ["node"],
     "strict": true
   },
-  "include": ["server.mjs", "vite.config.ts"]
+  "include": ["server.mjs", "instrument.server.mjs", "vite.config.ts", "react-router.config.ts"]
 }
