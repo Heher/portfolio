@@ -50,65 +50,65 @@ type Pages = {
 };
 
 type RouteFiles = {
-  "root.tsx": {
+  "root.tsx": | {
     id: "root";
     page: "/" | "/demos/tables" | "/demos/onboarding" | "/demos/product-page" | "/demos/email-template" | "/demos/tv-guide" | "/demos/dashboard" | "/board" | "/board/clock" | "/board/flights" | "/board/spotify" | "/board/messages";
   };
-  "routes/index.tsx": {
+  "routes/index.tsx": | {
     id: "routes/index";
-    page: "/";
+    page: | "/";
   };
-  "routes/demos/layout.tsx": {
+  "routes/demos/layout.tsx": | {
     id: "routes/demos/layout";
     page: "/demos/tables" | "/demos/onboarding" | "/demos/product-page" | "/demos/email-template" | "/demos/tv-guide" | "/demos/dashboard";
   };
-  "routes/demos/tables.tsx": {
+  "routes/demos/tables.tsx": | {
     id: "routes/demos/tables";
-    page: "/demos/tables";
+    page: | "/demos/tables";
   };
-  "routes/demos/onboarding.tsx": {
+  "routes/demos/onboarding.tsx": | {
     id: "routes/demos/onboarding";
-    page: "/demos/onboarding";
+    page: | "/demos/onboarding";
   };
-  "routes/demos/product-page.tsx": {
+  "routes/demos/product-page.tsx": | {
     id: "routes/demos/product-page";
-    page: "/demos/product-page";
+    page: | "/demos/product-page";
   };
-  "routes/demos/email-template.tsx": {
+  "routes/demos/email-template.tsx": | {
     id: "routes/demos/email-template";
-    page: "/demos/email-template";
+    page: | "/demos/email-template";
   };
-  "routes/demos/tv-guide.tsx": {
+  "routes/demos/tv-guide.tsx": | {
     id: "routes/demos/tv-guide";
-    page: "/demos/tv-guide";
+    page: | "/demos/tv-guide";
   };
-  "routes/demos/dashboard.tsx": {
+  "routes/demos/dashboard.tsx": | {
     id: "routes/demos/dashboard";
-    page: "/demos/dashboard";
+    page: | "/demos/dashboard";
   };
-  "routes/board/layout.tsx": {
+  "routes/board/layout.tsx": | {
     id: "routes/board/layout";
     page: "/board" | "/board/clock" | "/board/flights" | "/board/spotify" | "/board/messages";
   };
-  "routes/board/index.tsx": {
+  "routes/board/index.tsx": | {
     id: "routes/board/index";
-    page: "/board";
+    page: | "/board";
   };
-  "routes/board/clock.tsx": {
+  "routes/board/clock.tsx": | {
     id: "routes/board/clock";
-    page: "/board/clock";
+    page: | "/board/clock";
   };
-  "routes/board/flights.tsx": {
+  "routes/board/flights.tsx": | {
     id: "routes/board/flights";
-    page: "/board/flights";
+    page: | "/board/flights";
   };
-  "routes/board/spotify.tsx": {
+  "routes/board/spotify.tsx": | {
     id: "routes/board/spotify";
-    page: "/board/spotify";
+    page: | "/board/spotify";
   };
-  "routes/board/messages.tsx": {
+  "routes/board/messages.tsx": | {
     id: "routes/board/messages";
-    page: "/board/messages";
+    page: | "/board/messages";
   };
 };
 
