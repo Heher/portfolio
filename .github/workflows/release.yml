@@ -5,6 +5,7 @@ name: Release
 #   2. opens "Release x.y.z" into main and merges it with a merge commit
 #   3. deploys prod (via prod-deploy.yml)
 #   4. creates the vx.y.z GitHub release with generated notes
+#   5. deletes the release-x.y.z branch
 #
 # Run from the Actions tab or: gh workflow run release.yml -f bump=patch
 
@@ -141,7 +142,7 @@ jobs:
     if: ${{ !inputs.dry_run && needs.prepare.outputs.ship == 'true' }}
     runs-on: ubuntu-latest
     permissions:
-      contents: write # create the tag and release
+      contents: write # create the tag and release, delete the release branch
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -158,3 +159,14 @@ jobs:
             --generate-notes \
             --notes-start-tag "$PREVIOUS"
           echo "Released [v$VERSION](${{ github.server_url }}/${{ github.repository }}/releases/tag/v$VERSION)" >> "$GITHUB_STEP_SUMMARY"
+
+      # Last, so the branch is kept for debugging if the deploy or release fails
+      - name: Delete release branch
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          if gh api -X DELETE "repos/$GH_REPO/git/refs/heads/release-$VERSION"; then
+            echo "Deleted branch release-$VERSION" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Could not delete branch release-$VERSION; delete it by hand"
+          fi
