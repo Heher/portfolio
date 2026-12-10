@@ -11,8 +11,8 @@
   },
   "scripts": {
     "build": "react-router build",
-    "dev": "cross-env NODE_EXTRA_CA_CERTS=\"$(mkcert -CAROOT)/rootCA.pem\" NODE_ENV=development node --conditions development server.mjs",
-    "start": "HOST=0.0.0.0 node server.mjs",
+    "dev": "cross-env NODE_EXTRA_CA_CERTS=\"$(mkcert -CAROOT)/rootCA.pem\" NODE_ENV=development node --import ./instrument.server.mjs --conditions development server.mjs",
+    "start": "HOST=0.0.0.0 node --import ./instrument.server.mjs server.mjs",
     "test": "cypress run",
     "caddy": "caddy run",
     "typecheck": "react-router typegen && tsc -b"
@@ -27,6 +27,7 @@
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
+    "@sentry/react-router": "^11.25.0",
     "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

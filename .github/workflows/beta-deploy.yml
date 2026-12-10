@@ -42,11 +42,15 @@ jobs:
       - name: Create or deploy app
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_IO_BETA }}
+          # Uploads source maps to Sentry during the build. Empty, the build skips it.
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           VITE_DEPLOY_ENV: beta
           DATABASE_URL: ${{ steps.create-neon-branch.outputs.db_url_with_pooler }}
         run: |
           flyctl deploy --config ./fly-beta.toml --remote-only \
-            --env VITE_DEPLOY_ENV=beta
+            --env VITE_DEPLOY_ENV=beta \
+            --build-arg SENTRY_RELEASE=${{ github.sha }} \
+            --build-secret SENTRY_AUTH_TOKEN="$SENTRY_AUTH_TOKEN"
 
       - name: Smoke check beta
         run: bash scripts/smoke-check.sh https://jh-portfolio-beta.fly.dev

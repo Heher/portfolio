@@ -77,13 +77,23 @@ FROM base AS build-env
 # the local node_modules out of the source copy)
 COPY --from=development-dependencies-env /app/node_modules /app/node_modules
 COPY . /app/
-RUN pnpm run build
+# The Sentry DSN is public and goes into the browser bundle. The auth token only
+# uploads source maps: a build secret, so it never lands in an image layer.
+ARG VITE_SENTRY_DSN
+# The commit being deployed: names the release the source maps belong to.
+ARG SENTRY_RELEASE
+RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN \
+  SENTRY_AUTH_TOKEN="$(cat /run/secrets/SENTRY_AUTH_TOKEN 2>/dev/null)" pnpm run build
 
 FROM base
-COPY ./package.json pnpm-lock.yaml pnpm-workspace.yaml server.mjs /app/
+COPY ./package.json pnpm-lock.yaml pnpm-workspace.yaml server.mjs instrument.server.mjs /app/
 COPY --from=production-dependencies-env /app/node_modules /app/node_modules
 COPY --from=build-env /app/build /app/build
 # Start node directly: `pnpm run start` adds a pnpm process and a dependency
 # check on every boot. HOST/PORT also come from fly*.toml [env].
 ENV HOST=0.0.0.0
-CMD ["node", "server.mjs"]
+# Tags server errors with the deployed commit, like the browser bundle.
+ARG SENTRY_RELEASE
+ENV SENTRY_RELEASE=$SENTRY_RELEASE
+# Sentry must load before the app to instrument it.
+CMD ["node", "--import", "./instrument.server.mjs", "server.mjs"]
