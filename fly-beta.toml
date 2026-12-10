@@ -7,8 +7,12 @@ app = 'jh-portfolio-beta'
 primary_region = 'iad'
 
 [build]
+  # Public: Sentry's DSN only lets a client send events.
+  [build.args]
+    VITE_SENTRY_DSN = 'https://565d275f07889c317521bfc4245e3af5@o918579.ingest.us.sentry.io/4512579932520448'
 
 [env]
+  VITE_SENTRY_DSN = 'https://565d275f07889c317521bfc4245e3af5@o918579.ingest.us.sentry.io/4512579932520448'
   VITE_DEPLOY_ENV = 'beta'
   HOST = '0.0.0.0'
   PORT = '3000'
