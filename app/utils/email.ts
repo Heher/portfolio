@@ -7,7 +7,7 @@ import { sampleEmail } from '../emails/sampleEmail';
 const isDev = import.meta.env.VITE_DEPLOY_ENV === 'dev';
 const isBeta = import.meta.env.VITE_DEPLOY_ENV === 'beta';
 
-let transporter: nodemailer.Transporter | null = null;
+let transporter: ReturnType<typeof nodemailer.createTransport> | null = null;
 
 export function getEmailSender() {
   if (!transporter) {

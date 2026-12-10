@@ -22,9 +22,16 @@ export async function action({ request }: Route.ActionArgs) {
     return { ok: false };
   }
 
-  const result = await sendSampleEmail({ email: values.email as string });
+  try {
+    const result = await sendSampleEmail({ email: values.email as string });
 
-  if (!result?.ok) {
+    if (!result?.ok) {
+      return { ok: false };
+    }
+  }
+  catch (error) {
+    // e.g. SMTP auth or connection failures: log for the server, show the form's error toast
+    console.error('Sample email failed to send:', error);
     return { ok: false };
   }
 

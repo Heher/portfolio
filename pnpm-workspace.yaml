@@ -23,3 +23,8 @@ minimumReleaseAgeExclude:
   - '@vitest/utils@4.1.9'
   - typescript-eslint@8.61.1
   - vitest@4.1.9
+  - nodemailer@10.6.6
+
+# Security: oxfmt (via eslint-plugin-format) pins tinypool 2.1.0, which has critical advisories
+overrides:
+  tinypool: 2.2.0
