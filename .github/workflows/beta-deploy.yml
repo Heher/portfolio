@@ -27,12 +27,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          # pnpm version comes from packageManager in package.json
-          run_install: true
-
       - name: Install Fly.io CLI
         uses: superfly/flyctl-actions/setup-flyctl@master
 
