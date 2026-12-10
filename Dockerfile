@@ -60,8 +60,12 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install -g "$(node -p "require('./package.json').packageManager")"
 
+# Dependency stages copy only the manifests, so their install layers stay cached
+# across code-only changes and are rebuilt only when dependencies change.
 FROM base AS development-dependencies-env
-COPY . /app
+COPY ./package.json pnpm-lock.yaml pnpm-workspace.yaml /app/
+# The Cypress test binary is only for local e2e runs; skip its download
+ENV CYPRESS_INSTALL_BINARY=0
 RUN pnpm install --frozen-lockfile
 
 FROM base AS production-dependencies-env
@@ -69,12 +73,17 @@ COPY ./package.json pnpm-lock.yaml pnpm-workspace.yaml /app/
 RUN pnpm install --frozen-lockfile --prod
 
 FROM base AS build-env
-COPY . /app/
+# node_modules before the source, so this copy is cached too (.dockerignore keeps
+# the local node_modules out of the source copy)
 COPY --from=development-dependencies-env /app/node_modules /app/node_modules
+COPY . /app/
 RUN pnpm run build
 
 FROM base
 COPY ./package.json pnpm-lock.yaml pnpm-workspace.yaml server.mjs /app/
 COPY --from=production-dependencies-env /app/node_modules /app/node_modules
 COPY --from=build-env /app/build /app/build
-CMD ["pnpm", "run", "start"]
+# Start node directly: `pnpm run start` adds a pnpm process and a dependency
+# check on every boot. HOST/PORT also come from fly*.toml [env].
+ENV HOST=0.0.0.0
+CMD ["node", "server.mjs"]
