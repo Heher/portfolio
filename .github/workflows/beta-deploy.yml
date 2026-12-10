@@ -47,3 +47,6 @@ jobs:
         run: |
           flyctl deploy --config ./fly-beta.toml --remote-only \
             --env VITE_DEPLOY_ENV=beta
+
+      - name: Smoke check beta
+        run: bash scripts/smoke-check.sh https://jh-portfolio-beta.fly.dev
