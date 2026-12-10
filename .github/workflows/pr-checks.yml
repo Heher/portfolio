@@ -1,0 +1,59 @@
+name: PR checks
+
+# Runs on every PR into beta. Release PRs into main are opened and merged by
+# release.yml with the workflow token, which does not trigger other workflows.
+on:
+  pull_request:
+    branches:
+      - beta
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # needed to diff against the base branch
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6 # version from packageManager in package.json
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24 # matches the Docker image
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # Only files this PR adds or changes: older code has pre-existing lint
+      # errors that aren't worth churning, but new and edited code stays clean.
+      - name: Lint changed files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          files=()
+          while IFS= read -r file; do
+            files+=("$file")
+          done < <(git diff --name-only --diff-filter=ACMR "$BASE_SHA"...HEAD -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs')
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No JavaScript or TypeScript files changed"
+            exit 0
+          fi
+          printf 'Linting %s\n' "${files[@]}"
+          pnpm exec eslint --no-warn-ignored "${files[@]}"
+
+      - name: Build
+        run: pnpm build
