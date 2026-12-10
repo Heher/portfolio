@@ -1,13 +1,24 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+# Dependabot version updates. Options:
+# https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+#
+# Dependabot reads this file from the default branch (main), so changes here
+# take effect once they're released.
 
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: npm
+    directory: /
+    # PRs go to beta, so they run the required PR checks and a merge deploys
+    # to beta first, like any other change.
+    target-branch: beta
+    # Keep the queue small. Hitting the old limit of 20 stopped updates entirely.
+    open-pull-requests-limit: 5
     schedule:
-      interval: "weekly"
-    target-branch: "dependencies"
-    open-pull-requests-limit: 20
+      interval: weekly
+    groups:
+      # One weekly PR for all minor and patch updates. Major updates still get
+      # their own PR, since those are the ones likely to need code changes.
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
