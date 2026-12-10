@@ -1,16 +1,15 @@
-import type { BufferGeometry } from 'three';
+import type { BufferGeometry, Material, Vector3 } from 'three';
 
-export default function Base({ geometry }: { geometry: BufferGeometry }) {
+export default function Base({ geometry, material, position }: { geometry: BufferGeometry; material: Material; position: Vector3 }) {
   return (
     <group dispose={null}>
       <mesh
         castShadow
         receiveShadow
         geometry={geometry}
-        position={[0, 0.175, 0]}
-      >
-        <meshStandardMaterial color={0x333333} />
-      </mesh>
+        material={material}
+        position={position}
+      />
     </group>
   );
 }

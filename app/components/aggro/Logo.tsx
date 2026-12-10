@@ -1,17 +1,18 @@
-import type { BufferGeometry, Material } from 'three';
+import type { Mesh, Vector3 } from 'three';
 
-export default function Logo({ geometry, material }: { geometry: BufferGeometry; material: Material }) {
+// The logo is split into one mesh per color (yellow, black, white, orange), each with its own material.
+export default function Logo({ meshes, position }: { meshes: Mesh[]; position: Vector3 }) {
   return (
-    <group dispose={null}>
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={geometry}
-        material={material}
-        position={[-0.257, 0.197, -0.033]}
-        rotation={[0, -1.57, 0]}
-      >
-      </mesh>
+    <group dispose={null} position={position}>
+      {meshes.map(mesh => (
+        <mesh
+          key={mesh.uuid}
+          castShadow
+          receiveShadow
+          geometry={mesh.geometry}
+          material={mesh.material}
+        />
+      ))}
     </group>
   );
 }
