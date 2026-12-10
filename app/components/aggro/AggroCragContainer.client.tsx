@@ -53,8 +53,10 @@ export function AggroCragContainer() {
         <Bloom mipmapBlur luminanceThreshold={1.1} />
         {/* <ToneMapping mode={ToneMappingMode.ACES_FILMIC} /> */}
       </EffectComposer>
-      <ambientLight intensity={1.5} />
-      <directionalLight position={[1, 1, 1]} color={white} castShadow intensity={4.5} />
+      {/* Low fill so the directional light's highlights read as the trophy turns */}
+      <ambientLight intensity={0.6} />
+      {/* normalBias stops "shadow acne": surfaces striping themselves with their own shadow */}
+      <directionalLight position={[1, 1, 1]} color={white} castShadow intensity={2} shadow-normalBias={0.05} />
       <Suspense fallback={null}>
         <AggroCrag />
       </Suspense>
