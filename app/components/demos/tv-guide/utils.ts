@@ -1,6 +1,6 @@
 import { TZDate } from '@date-fns/tz';
 import { faker } from '@faker-js/faker';
-import { addMinutes, differenceInMinutes, format, startOfDay } from 'date-fns';
+import { differenceInMinutes, format, startOfDay } from 'date-fns';
 
 import type { FormattedNetwork, FormattedShow } from '@/types/demos/tv-guide';
 
@@ -54,8 +54,15 @@ export function getGuideTime(timestamp: number) {
 // }
 
 const durations = [15, 30, 60, 90, 120];
-const minutesInDay = 24 * 60;
-const midnightNewYork = new TZDate(2026, 7, 2, 0, 0, 0, 'America/New_York');
+export const minutesInDay = 24 * 60;
+
+// "HH:mm" for a count of minutes after midnight, wrapping past the next one.
+export function formatMinutes(minutes: number) {
+  const wrapped = minutes % minutesInDay;
+  const hours = Math.floor(wrapped / 60).toString().padStart(2, '0');
+
+  return `${hours}:${(wrapped % 60).toString().padStart(2, '0')}`;
+}
 
 function loadNetwork() {
   let minutes = 0;
@@ -63,13 +70,10 @@ function loadNetwork() {
 
   while (minutes < minutesInDay) {
     const showDuration = durations[Math.floor(Math.random() * durations.length)];
-    const startTime = addMinutes(midnightNewYork, minutes);
 
     const formattedShow: FormattedShow = {
-      id: shows.length + 1,
       name: faker.lorem.words({ min: 1, max: 3 }),
-      startTime: startTime.toISOString(),
-      endTime: addMinutes(startTime, showDuration).toISOString(),
+      start: minutes,
       duration: showDuration,
     };
 
