@@ -1,13 +1,15 @@
-import { TZDate } from '@date-fns/tz';
-import { differenceInMinutes, format, set } from 'date-fns';
-import { useSetAtom } from 'jotai';
+import type { ReactNode } from 'react';
+
+import { Provider, useSetAtom } from 'jotai';
+import { useHydrateAtoms } from 'jotai/utils';
 import { useEffect } from 'react';
+import { useLoaderData } from 'react-router';
 
 import { currentTimeState } from '@/app/atoms/currentTimeAtom';
 import { MainHeader, UIPageBody } from '@/app/components/demos/components';
 import Header from '@/app/components/demos/Header';
 import TVGuide from '@/app/components/demos/tv-guide/TVGuide';
-import { getFakeScheduleData, hourWidth } from '@/app/components/demos/tv-guide/utils';
+import { getFakeScheduleData, getGuideTime } from '@/app/components/demos/tv-guide/utils';
 
 export async function loader() {
   // const schedule = await getScheduleData();
@@ -16,7 +18,8 @@ export async function loader() {
 
   const networks = getFakeScheduleData();
 
-  return { networks };
+  // The guide renders on the server at this time, and hydrates with it too.
+  return { networks, now: Date.now() };
 }
 
 export type LoaderData = typeof loader;
@@ -32,25 +35,19 @@ export type LoaderData = typeof loader;
 //   );
 // }
 
-export default function TVGuidePage() {
+/**
+ * Seeds the clock with the loader's time, so the server and the first client
+ * render show the same guide, then keeps it ticking with the browser's time.
+ */
+function GuideClock({ now, children }: { now: number; children: ReactNode }) {
+  useHydrateAtoms([[currentTimeState, getGuideTime(now)]]);
   const setCurrentTime = useSetAtom(currentTimeState);
 
   useEffect(() => {
     function tick() {
-      const currentTime = TZDate.tz('America/New_York');
-      const todayMidnight = set(currentTime, { hours: 0, minutes: 0, seconds: 0 });
-
-      const diffInMinutes = differenceInMinutes(
-        currentTime,
-        todayMidnight,
-      );
-
-      const left = ((hourWidth / 60) * diffInMinutes) + 150;
-
-      setCurrentTime({ time: format(currentTime, 'HH:mm:ss'), left });
+      setCurrentTime(getGuideTime(Date.now()));
     }
 
-    // Tick right away: the guide only renders once it knows the time.
     tick();
     const intervalId = setInterval(tick, 1000);
 
@@ -58,6 +55,12 @@ export default function TVGuidePage() {
       clearInterval(intervalId);
     };
   }, [setCurrentTime]);
+
+  return children;
+}
+
+export default function TVGuidePage() {
+  const { now } = useLoaderData<typeof loader>();
 
   return (
     <div className="flex h-dvh flex-col">
@@ -98,7 +101,13 @@ export default function TVGuidePage() {
           sm:max-lg:px-5
         "
       >
-        <TVGuide />
+        {/* A store per page render: Jotai's default store is shared by every
+            request on the server. */}
+        <Provider>
+          <GuideClock now={now}>
+            <TVGuide />
+          </GuideClock>
+        </Provider>
       </UIPageBody>
     </div>
   );

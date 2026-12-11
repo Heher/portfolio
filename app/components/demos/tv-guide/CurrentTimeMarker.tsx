@@ -8,7 +8,7 @@ export default function CurrentTimeMarker() {
   return (
     <div
       className="absolute -top-3 h-full"
-      style={{ left: currentTime.left - 9 }}
+      style={{ left: `calc(var(--guide-offset) + ${currentTime.left - 9}px)` }}
     >
       <div className="
         sticky top-7 z-5 size-4 rounded-full border border-better-white/50 bg-blue-700
