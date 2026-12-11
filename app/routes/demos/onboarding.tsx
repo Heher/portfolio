@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 
 import type { Plans } from '@/types/demos/onboarding';
 
-import { MainHeader, MainHeaderContainer, UIPageBody } from '@/app/components/demos/components';
+import { MainHeader, UIPageBody } from '@/app/components/demos/components';
 import Header from '@/app/components/demos/Header';
 import HorizontalPlans from '@/app/components/demos/onboarding/HorizontalPlans';
 import SignUpDialog from '@/app/components/demos/onboarding/SignUpDialog';
