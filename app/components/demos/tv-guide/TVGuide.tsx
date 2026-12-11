@@ -1,11 +1,11 @@
 import { useAtomValue } from 'jotai';
 import { useEffect, useRef, useState } from 'react';
-import { useLoaderData, useOutletContext } from 'react-router';
+import { useLoaderData } from 'react-router';
 
-import type { UIContext } from '@/app/routes/demos/layout';
 import type { LoaderData } from '@/app/routes/demos/tv-guide';
 
 import { currentTimeState } from '@/app/atoms/currentTimeAtom';
+import { SM_UP, useMediaQuery } from '@/app/hooks/useMediaQuery';
 
 import CurrentTime from './CurrentTime';
 import CurrentTimeLine from './CurrentTimeLine';
@@ -19,10 +19,10 @@ import { hourWidth } from './utils';
 
 function TVGuideInner() {
   const { networks } = useLoaderData<LoaderData>();
-  const { size } = useOutletContext<UIContext>();
+  const smUp = useMediaQuery(SM_UP);
   const currentTime = useAtomValue(currentTimeState);
 
-  if (!size?.width || !currentTime?.time) {
+  if (!currentTime?.time) {
     return null;
   }
 
@@ -35,7 +35,7 @@ function TVGuideInner() {
         <HourLines />
         <CurrentTimeMarker />
         <CurrentTimeLine />
-        <div className="flex w-full flex-col gap-2" style={{ width: `${(hourWidth * 24) + (size?.width >= 640 ? 150 : 100)}px` }}>
+        <div className="flex w-full flex-col gap-2" style={{ width: `${(hourWidth * 24) + (smUp ? 150 : 100)}px` }}>
           {networks.map(network => (
             <div key={network.id} className="group flex">
               <div className="sticky left-0 z-3">
@@ -63,20 +63,19 @@ function TVGuideInner() {
 }
 
 export default function TVGuide() {
-  const { size } = useOutletContext<UIContext>();
   const [scrolled, setScrolled] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const currentTime = useAtomValue(currentTimeState);
 
   useEffect(() => {
-    if (!scrolled && size?.width && currentTime.left) {
+    if (!scrolled && currentTime.left) {
       if (containerRef.current) {
         const containerRect = containerRef.current.getBoundingClientRect();
         containerRef.current.scrollLeft = currentTime.left - (containerRect.width / 2);
         setScrolled(true);
       }
     }
-  }, [size?.width, currentTime.left, scrolled]);
+  }, [currentTime.left, scrolled]);
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center">

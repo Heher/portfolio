@@ -36,7 +36,7 @@ export default function TVGuidePage() {
   const setCurrentTime = useSetAtom(currentTimeState);
 
   useEffect(() => {
-    const intervalId = setInterval(() => {
+    function tick() {
       const currentTime = TZDate.tz('America/New_York');
       const todayMidnight = set(currentTime, { hours: 0, minutes: 0, seconds: 0 });
 
@@ -48,7 +48,11 @@ export default function TVGuidePage() {
       const left = ((hourWidth / 60) * diffInMinutes) + 150;
 
       setCurrentTime({ time: format(currentTime, 'HH:mm:ss'), left });
-    }, 1000);
+    }
+
+    // Tick right away: the guide only renders once it knows the time.
+    tick();
+    const intervalId = setInterval(tick, 1000);
 
     return () => {
       clearInterval(intervalId);
@@ -57,7 +61,6 @@ export default function TVGuidePage() {
 
   return (
     <div className="flex h-dvh flex-col">
-      <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet" />
       <title>TV Guide | Demos | John Heher</title>
       <meta name="description" content="A simple TV guide component created by John Heher." />
       <meta property="og:title" content="TV Guide | Demos | John Heher" />
