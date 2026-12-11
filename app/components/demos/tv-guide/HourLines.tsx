@@ -1,11 +1,10 @@
 import { useMemo } from 'react';
-import { useOutletContext } from 'react-router';
 
-import type { UIContext } from '@/app/routes/demos/layout';
+import { SM_UP, useMediaQuery } from '@/app/hooks/useMediaQuery';
 
 import { hourWidth } from './utils';
 
-function createLines(width?: number) {
+function createLines(smUp: boolean) {
   const lines = [];
 
   for (let i = 0; i < 48; i++) {
@@ -13,7 +12,7 @@ function createLines(width?: number) {
       <div
         key={i}
         className="absolute top-0 h-full w-px bg-gray-300/40"
-        style={{ left: `${((hourWidth / 2) * i) + (width && width >= 640 ? 150 : 100)}px` }}
+        style={{ left: `${((hourWidth / 2) * i) + (smUp ? 150 : 100)}px` }}
       >
       </div>,
     );
@@ -23,11 +22,11 @@ function createLines(width?: number) {
 }
 
 export default function HourLines() {
-  const { size } = useOutletContext<UIContext>();
+  const smUp = useMediaQuery(SM_UP);
 
   const lines = useMemo(() => {
-    return createLines(size?.width);
-  }, []);
+    return createLines(smUp);
+  }, [smUp]);
 
   return (
     <div className="size-full">

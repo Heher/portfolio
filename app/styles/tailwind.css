@@ -2,6 +2,17 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
+/* Self-hosted so no page waits on a stylesheet from Google. Each file only
+   downloads on a page that uses it. */
+@import "@fontsource/zilla-slab/400.css";
+@import "@fontsource/zilla-slab/500.css";
+@import "@fontsource/zilla-slab/600.css";
+@import "@fontsource/zilla-slab/700.css";
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/figtree/wght-italic.css";
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/courier-prime/400.css";
 
 @plugin 'tailwindcss-animate';
 /*
@@ -19,10 +30,10 @@
   --font-timer:
     Courier Prime, Almarai, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-figtree: 'Figtree', 'Almarai', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+  --font-figtree: 'Figtree Variable', 'Almarai', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
     'Noto Color Emoji';
   --font-serif: 'Cormorant Garamond', ui-serif, system-ui, serif;
-  --font-fraunces: 'Fraunces', ui-serif, system-ui, serif;
+  --font-fraunces: 'Fraunces Variable', ui-serif, system-ui, serif;
   --font-montserrat: 'Montserrat', ui-sans-serif, system-ui, serif;
   --font-zilla: 'Zilla Slab', ui-serif, system-ui, serif;
   --font-courier-prime: 'Courier Prime', monospace;

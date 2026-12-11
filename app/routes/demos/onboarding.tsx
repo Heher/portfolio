@@ -1,12 +1,10 @@
-import type { Dispatch, SetStateAction } from 'react';
-
 import { useEffect, useState } from 'react';
-import { useFetcher, useOutletContext } from 'react-router';
+import { useFetcher } from 'react-router';
 import { toast } from 'sonner';
 
 import type { Plans } from '@/types/demos/onboarding';
 
-import { MainHeader, MainHeaderContainer, UIPageBody } from '@/app/components/demos/components';
+import { MainHeader, UIPageBody } from '@/app/components/demos/components';
 import Header from '@/app/components/demos/Header';
 import HorizontalPlans from '@/app/components/demos/onboarding/HorizontalPlans';
 import SignUpDialog from '@/app/components/demos/onboarding/SignUpDialog';
@@ -14,7 +12,6 @@ import { Toaster } from '@/components/ui/sonner';
 import { ZOnboardingFormData } from '@/types/demos/onboarding';
 
 import type { Route } from './+types/onboarding';
-import type { UIContext } from './layout';
 
 export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData();
@@ -37,26 +34,9 @@ export async function action({ request }: Route.ActionArgs) {
 //   return { data: tableData };
 // }
 
-type OnboardingInnerProps = {
-  width?: number;
-  selectedPlan: string;
-  setSelectedPlan: Dispatch<SetStateAction<Plans>>;
-  showDialog: () => void;
-};
-
-function OnboardingInner({ width, selectedPlan, setSelectedPlan, showDialog }: OnboardingInnerProps) {
-  if (!width) {
-    return null;
-  }
-
-  return <HorizontalPlans selectedPlan={selectedPlan} setSelectedPlan={setSelectedPlan} showDialog={showDialog} />;
-}
-
 export default function OnboardingPage() {
   const [selectedPlan, setSelectedPlan] = useState<Plans>('basic');
   const [showSignUpDialog, setShowSignUpDialog] = useState(false);
-
-  const { size } = useOutletContext<UIContext>();
 
   const formFetcher = useFetcher({ key: 'onboarding-form' });
 
@@ -114,7 +94,7 @@ export default function OnboardingPage() {
           >
             Choose a plan
           </h2>
-          <OnboardingInner width={size?.width} selectedPlan={selectedPlan} setSelectedPlan={setSelectedPlan} showDialog={() => setShowSignUpDialog(true)} />
+          <HorizontalPlans selectedPlan={selectedPlan} setSelectedPlan={setSelectedPlan} showDialog={() => setShowSignUpDialog(true)} />
           <SignUpDialog show={showSignUpDialog} selectedPlan={selectedPlan} close={() => setShowSignUpDialog(false)} />
         </div>
       </UIPageBody>

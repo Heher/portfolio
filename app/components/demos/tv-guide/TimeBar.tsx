@@ -1,20 +1,14 @@
 import { useAtomValue } from 'jotai';
-import { useMemo } from 'react';
-import { useOutletContext } from 'react-router';
-
-import type { UIContext } from '@/app/routes/demos/layout';
 
 import { currentTimeState } from '@/app/atoms/currentTimeAtom';
+import { SM_UP, useMediaQuery } from '@/app/hooks/useMediaQuery';
 
 import { hourWidth } from './utils';
 
 export default function TimeBar() {
   const currentTime = useAtomValue(currentTimeState);
-  const { size } = useOutletContext<UIContext>();
-
-  const width = useMemo(() => {
-    return (hourWidth * 24) + (size?.width && size.width >= 640 ? 150 : 100);
-  }, [size?.width]);
+  const smUp = useMediaQuery(SM_UP);
+  const width = (hourWidth * 24) + (smUp ? 150 : 100);
 
   return (
     <div

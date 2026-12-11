@@ -1,3 +1,4 @@
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import {
   Links,
   Meta,
@@ -13,12 +14,12 @@ import stylesheet from '~/styles/tailwind.css?url';
 import type { Route } from './+types/root';
 
 export const links: Route.LinksFunction = () => [
-  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-  { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
+  // The body font. Preloaded so it arrives with the CSS: swapping it in late
+  // reflows text, and on onboarding wrapped the tags under the header and
+  // pushed the page down. Preloading Zilla Slab too measured no better.
+  { rel: 'preload', href: interLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
   { rel: 'stylesheet', href: globalStyles },
   { rel: 'stylesheet', href: stylesheet },
-  // { href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Figtree:ital,wght@0,300..900;1,300..900&family=Fraunces:opsz,wght@9..144,600&display=swap', rel: 'stylesheet' },
-  { href: 'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Zilla+Slab:wght@400;500;600;700&display=swap', rel: 'stylesheet' },
 ];
 
 function App() {
