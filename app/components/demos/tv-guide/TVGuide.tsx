@@ -48,7 +48,7 @@ function TVGuideInner() {
               >
                 {network.shows.map((show) => {
                   return (
-                    <Show key={show.id} show={show} />
+                    <Show key={show.start} show={show} />
                   );
                 })}
               </div>
