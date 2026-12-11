@@ -64,8 +64,6 @@ RUN npm install -g "$(node -p "require('./package.json').packageManager")"
 # across code-only changes and are rebuilt only when dependencies change.
 FROM base AS development-dependencies-env
 COPY ./package.json pnpm-lock.yaml pnpm-workspace.yaml /app/
-# The Cypress test binary is only for local e2e runs; skip its download
-ENV CYPRESS_INSTALL_BINARY=0
 RUN pnpm install --frozen-lockfile
 
 FROM base AS production-dependencies-env
