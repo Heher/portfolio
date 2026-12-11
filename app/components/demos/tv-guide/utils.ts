@@ -2,7 +2,7 @@ import { TZDate } from '@date-fns/tz';
 import { faker } from '@faker-js/faker';
 import { addMinutes, differenceInMinutes, format, startOfDay } from 'date-fns';
 
-import type { FormattedNetwork, FormattedShow, ScheduleData } from '@/types/demos/tv-guide';
+import type { FormattedNetwork, FormattedShow } from '@/types/demos/tv-guide';
 
 export const hourWidth = 280;
 

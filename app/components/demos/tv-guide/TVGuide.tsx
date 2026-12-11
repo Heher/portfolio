@@ -71,7 +71,7 @@ export default function TVGuide() {
   const { now } = useLoaderData<LoaderData>();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const currentTime = useAtomValue(currentTimeState);
-  const scrolled = useRef(false);
+  const scrolledRef = useRef(false);
 
   // The inline script below scrolls the server-rendered guide before it's
   // shown. This covers client-side navigation, where React's scripts don't run,
@@ -79,12 +79,12 @@ export default function TVGuide() {
   useEffect(() => {
     const container = containerRef.current;
 
-    if (!scrolled.current && container) {
+    if (!scrolledRef.current && container) {
       if (container.scrollLeft === 0) {
         scrollToTime(container, currentTime.left);
       }
 
-      scrolled.current = true;
+      scrolledRef.current = true;
     }
   }, [currentTime.left]);
 
@@ -105,14 +105,13 @@ export default function TVGuide() {
         <div
           ref={containerRef}
           className="
-            max-h-[calc(100dvh-40px)] overflow-scroll overscroll-x-none rounded-sm bg-gray-800
-            [--guide-offset:100px]
+            max-h-[calc(100dvh-40px)] overflow-scroll overscroll-x-none rounded-sm bg-gray-800 [--guide-offset:100px]
             sm:max-h-200 sm:[--guide-offset:150px]
           "
         >
           <TVGuideInner />
         </div>
-        {/* eslint-disable-next-line react-dom/no-dangerously-set-innerhtml -- a fixed script built from a number */}
+        {/* eslint-disable-next-line react/dom-no-dangerously-set-innerhtml -- a fixed script built from a number */}
         <script dangerouslySetInnerHTML={{ __html: scrollScript }} />
       </div>
     </div>
