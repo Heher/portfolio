@@ -1,4 +1,3 @@
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import {
   Links,
   Meta,
@@ -14,10 +13,6 @@ import stylesheet from '~/styles/tailwind.css?url';
 import type { Route } from './+types/root';
 
 export const links: Route.LinksFunction = () => [
-  // The body font. Preloaded so it arrives with the CSS: swapping it in late
-  // reflows text, and on onboarding wrapped the tags under the header and
-  // pushed the page down. Preloading Zilla Slab too measured no better.
-  { rel: 'preload', href: interLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
   { rel: 'stylesheet', href: globalStyles },
   { rel: 'stylesheet', href: stylesheet },
 ];
