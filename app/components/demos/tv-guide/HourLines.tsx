@@ -1,10 +1,8 @@
 import { useMemo } from 'react';
 
-import { SM_UP, useMediaQuery } from '@/app/hooks/useMediaQuery';
-
 import { hourWidth } from './utils';
 
-function createLines(smUp: boolean) {
+function createLines() {
   const lines = [];
 
   for (let i = 0; i < 48; i++) {
@@ -12,7 +10,7 @@ function createLines(smUp: boolean) {
       <div
         key={i}
         className="absolute top-0 h-full w-px bg-gray-300/40"
-        style={{ left: `${((hourWidth / 2) * i) + (smUp ? 150 : 100)}px` }}
+        style={{ left: `calc(var(--guide-offset) + ${(hourWidth / 2) * i}px)` }}
       >
       </div>,
     );
@@ -22,11 +20,9 @@ function createLines(smUp: boolean) {
 }
 
 export default function HourLines() {
-  const smUp = useMediaQuery(SM_UP);
-
   const lines = useMemo(() => {
-    return createLines(smUp);
-  }, [smUp]);
+    return createLines();
+  }, []);
 
   return (
     <div className="size-full">

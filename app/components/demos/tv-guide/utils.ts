@@ -1,10 +1,22 @@
 import { TZDate } from '@date-fns/tz';
 import { faker } from '@faker-js/faker';
-import { addMinutes } from 'date-fns';
+import { addMinutes, differenceInMinutes, format, startOfDay } from 'date-fns';
 
 import type { FormattedNetwork, FormattedShow, ScheduleData } from '@/types/demos/tv-guide';
 
 export const hourWidth = 280;
+
+/**
+ * The guide's clock at `timestamp`: the New York time to show, and how far
+ * into the day that is in pixels, measured from the start of the schedule
+ * (after the network column).
+ */
+export function getGuideTime(timestamp: number) {
+  const now = new TZDate(timestamp, 'America/New_York');
+  const minutes = differenceInMinutes(now, startOfDay(now));
+
+  return { time: format(now, 'HH:mm:ss'), left: (hourWidth / 60) * minutes };
+}
 
 // export async function getScheduleData(date: string = '2026-08-02'): Promise<ScheduleData[]> {
 //   const response = await fetch(`https://api.tvmaze.com/schedule?country=US&date=${date}`);
