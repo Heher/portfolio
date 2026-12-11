@@ -55,5 +55,8 @@ jobs:
           printf 'Linting %s\n' "${files[@]}"
           pnpm exec eslint --no-warn-ignored "${files[@]}"
 
+      - name: Test
+        run: pnpm test
+
       - name: Build
         run: pnpm build
