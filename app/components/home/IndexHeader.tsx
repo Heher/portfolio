@@ -1,6 +1,8 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 
 import Socials from './Socials';
+
+const HEADER_SIZES = '(min-width: 1024px) 770px, (min-width: 640px) 580px, 100vw';
 
 export default function IndexHeader() {
   return (
@@ -10,7 +12,7 @@ export default function IndexHeader() {
         sm:overflow-visible
       "
       >
-        <motion.div
+        <m.div
           className="absolute -bottom-20 left-0 z-1 h-[90%] w-full rounded-2xl bg-linear-to-t from-better-white/40 via-better-white to-better-white/40 blur-3xl"
           initial={{ x: '-100%', opacity: 0 }}
           animate={{ x: '100%', opacity: [0, 1, 0] }}
@@ -30,23 +32,33 @@ export default function IndexHeader() {
           "
           > */}
           <div className="
-            -mt-3 max-w-192.5 self-end
+            -mt-3 w-full max-w-192.5 self-end
             sm:mt-0
             sm:max-lg:max-w-145
           "
           >
-            <img
-              src="/images/header.webp"
-              alt=""
-              width={1540}
-              height={748}
-              fetchPriority="high"
-              className="
-                relative z-0 -ml-5 w-full
-                sm:max-lg:-ml-10
-                lg:ml-0
-              "
-            />
+            {/* Shown at most 770px wide (580px from sm to lg), so smaller screens get a smaller file. */}
+            <picture className="contents">
+              <source
+                type="image/avif"
+                srcSet="/images/header-800.avif 800w, /images/header-1200.avif 1200w, /images/header-1540.avif 1540w"
+                sizes={HEADER_SIZES}
+              />
+              <img
+                src="/images/header.webp"
+                srcSet="/images/header-800.webp 800w, /images/header-1200.webp 1200w, /images/header.webp 1540w"
+                sizes={HEADER_SIZES}
+                alt=""
+                width={1540}
+                height={748}
+                fetchPriority="high"
+                className="
+                  relative z-0 -ml-5 w-full
+                  sm:max-lg:-ml-10
+                  lg:ml-0
+                "
+              />
+            </picture>
           </div>
           <div className="
             relative z-3 mb-1 flex justify-center

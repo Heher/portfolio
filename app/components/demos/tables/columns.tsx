@@ -1,7 +1,7 @@
 import { createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { ArrowDown } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 
 import type { TableData } from '@/types/demos/table';
 
@@ -9,7 +9,7 @@ import StatusTag from './StatusTag';
 
 const columnHelper = createColumnHelper<TableData>();
 
-const MotionArrow = motion.create(ArrowDown);
+const MotionArrow = m.create(ArrowDown);
 
 export const columns = [
   columnHelper.accessor('id', {

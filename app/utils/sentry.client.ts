@@ -1,6 +1,6 @@
-// Loaded by entry.client.tsx after hydration starts, as its own chunk, so
-// Sentry (~58 KB gzipped) doesn't add to the first page load.
-import { init, reactRouterTracingIntegration, sentryOnError } from '@sentry/react-router';
+// Loaded by entry.client.tsx once the page has loaded and the browser is idle,
+// as its own chunk, so Sentry (~58 KB gzipped) doesn't slow the page down.
+import { captureException, init, reactRouterTracingIntegration, sentryOnError } from '@sentry/react-router';
 
 // Same names as VITE_DEPLOY_ENV on the server, so Sentry can filter by them.
 function getDeployEnv() {
@@ -40,4 +40,4 @@ export function startSentry() {
   });
 }
 
-export { sentryOnError };
+export { captureException, sentryOnError };
