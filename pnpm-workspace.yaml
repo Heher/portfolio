@@ -1,8 +1,18 @@
-allowBuilds:
-  '@sentry/cli': true
-  '@swc/core': true
-  esbuild: true
+# Drop minimumReleaseAgeExclude entries once the lockfile no longer needs them.
+minimumReleaseAgeExcludePrune: true
+
+# Fail an install if a package version has weaker publishing proof than an earlier
+# release, a common sign of a hijacked package.
+trustPolicy: no-downgrade
+
+# Run package scripts in pnpm's cross-platform shell, the same on macOS, CI and Docker.
+shellEmulator: true
 
 # Security: oxfmt (via eslint-plugin-format) pins tinypool 2.1.0, which has critical advisories
 overrides:
   tinypool: 2.2.0
+
+allowBuilds:
+  '@sentry/cli': true
+  '@swc/core': true
+  esbuild: true
