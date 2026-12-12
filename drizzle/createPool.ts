@@ -1,8 +1,7 @@
-import { drizzle as pgDrizzle } from 'drizzle-orm/node-postgres';
-import pg from 'pg';
-
 import { relations } from '@drizzle/relations';
 import config from 'config';
+import { drizzle as pgDrizzle } from 'drizzle-orm/node-postgres';
+import pg from 'pg';
 
 const { Pool } = pg;
 
@@ -12,8 +11,6 @@ let pool: pg.Pool | undefined;
 function getPool() {
   if (!pool) {
     const connectionString = config.DATABASE_URL;
-
-    console.log(connectionString);
 
     if (!connectionString) {
       throw new Error('DATABASE_URL is not defined');

@@ -20,9 +20,6 @@
 # Sentry Config File
 .sentryclirc
 
-# Sentry Config File
-.sentryclirc
-
 # React Router
 /.react-router/
 /build/
