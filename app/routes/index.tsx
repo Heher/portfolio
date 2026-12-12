@@ -1,3 +1,4 @@
+import { domAnimation, LazyMotion } from 'motion/react';
 import { useRef } from 'react';
 
 import DemoSection from '@/app/components/home/DemoSection';
@@ -36,18 +37,20 @@ export default function Index() {
         <meta property="og:image:secure_url" content="https://www.johnheher.com/images/og-image.jpg" />
         <meta property="og:image:alt" content="A picture of John Heher, a full-stack web developer from the United States, mostly focused on front-end development." />
         <link rel="canonical" href="https://www.johnheher.com/" />
-        <div className="">
-          <IndexHeader />
+        <LazyMotion features={domAnimation}>
           <div className="">
-            <div className="sm:hidden">
-              <Socials />
+            <IndexHeader />
+            <div className="">
+              <div className="sm:hidden">
+                <Socials />
+              </div>
+              <DemoSection />
+              <SkillsSection />
+              <RecentProjects />
             </div>
-            <DemoSection />
-            <SkillsSection />
-            <RecentProjects />
+            <Footer />
           </div>
-          <Footer />
-        </div>
+        </LazyMotion>
       </div>
     </main>
   );
