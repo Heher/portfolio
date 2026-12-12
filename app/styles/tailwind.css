@@ -2,6 +2,55 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
+/* Self-hosted so no page waits on a stylesheet from Google. Each file only
+   downloads on a page that uses it. */
+@import "@fontsource/zilla-slab/400.css";
+@import "@fontsource/zilla-slab/500.css";
+@import "@fontsource/zilla-slab/600.css";
+@import "@fontsource/zilla-slab/700.css";
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/figtree/wght-italic.css";
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/courier-prime/400.css";
+
+/*
+  Stand-ins for Inter while it loads: local fonts scaled to Inter's width,
+  ascent and descent, so swapping Inter in doesn't move the text. Measured in
+  Chrome against Inter Variable's latin file:
+  - size-adjust: Inter's width over the local font's, for a sample of the
+    site's text.
+  - ascent/descent: Inter's (1984 and 494 of 2048 units), divided by
+    size-adjust, which scales them too.
+  Arial covers macOS, iOS and Windows; Android has Roboto instead. Its bold is
+  relatively wider than Inter's, so bold text gets its own face.
+*/
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 549;
+  size-adjust: 106.79%;
+  ascent-override: 90.72%;
+  descent-override: 22.59%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 550 900;
+  size-adjust: 102.19%;
+  ascent-override: 94.8%;
+  descent-override: 23.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback Roboto';
+  src: local('Roboto'), local('Roboto Regular'), local('Roboto-Regular');
+  size-adjust: 106.94%;
+  ascent-override: 90.59%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+}
 
 @plugin 'tailwindcss-animate';
 /*
@@ -19,10 +68,10 @@
   --font-timer:
     Courier Prime, Almarai, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-figtree: 'Figtree', 'Almarai', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+  --font-figtree: 'Figtree Variable', 'Almarai', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
     'Noto Color Emoji';
   --font-serif: 'Cormorant Garamond', ui-serif, system-ui, serif;
-  --font-fraunces: 'Fraunces', ui-serif, system-ui, serif;
+  --font-fraunces: 'Fraunces Variable', ui-serif, system-ui, serif;
   --font-montserrat: 'Montserrat', ui-sans-serif, system-ui, serif;
   --font-zilla: 'Zilla Slab', ui-serif, system-ui, serif;
   --font-courier-prime: 'Courier Prime', monospace;
@@ -752,7 +801,7 @@
   --font-heading:
     var(--font-sans);
   --font-sans:
-    'Inter Variable', sans-serif;
+    'Inter Variable', 'Inter Fallback', 'Inter Fallback Roboto', sans-serif;
 }
 
 /*

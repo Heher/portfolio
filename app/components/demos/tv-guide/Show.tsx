@@ -1,5 +1,3 @@
-import { TZDate } from '@date-fns/tz';
-import { differenceInMinutes, format, isAfter } from 'date-fns';
 import { useMemo } from 'react';
 
 import type { FormattedShow } from '@/types/demos/tv-guide';
@@ -7,7 +5,7 @@ import type { FormattedShow } from '@/types/demos/tv-guide';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 
-import { hourWidth } from './utils';
+import { formatMinutes, hourWidth, minutesInDay } from './utils';
 
 type ShowProps = {
   show: FormattedShow;
@@ -15,35 +13,15 @@ type ShowProps = {
 
 export default function Show({ show }: ShowProps) {
   const { showWidth, showLeft, goesOver, formattedTime, truncatedTime } = useMemo(() => {
-    const midnightNewYork = new TZDate(2026, 7, 2, 0, 0, 0, 'America/New_York');
-    const midnightNewYorkNextDay = new TZDate(2026, 7, 3, 0, 0, 0, 'America/New_York');
-    const timezonedStart = new TZDate(show.startTime, 'America/New_York');
-    const timezonedEnd = new TZDate(show.endTime, 'America/New_York');
-
-    const goesOver = isAfter(timezonedEnd, midnightNewYorkNextDay);
-
-    let showWidth = (show.duration / 60) * hourWidth;
-
-    if (goesOver) {
-      const diffToNextDay = differenceInMinutes(
-        midnightNewYorkNextDay,
-        timezonedStart,
-      );
-
-      showWidth = (hourWidth / 60) * diffToNextDay;
-    }
-
-    const diffInMinutes = differenceInMinutes(
-      timezonedStart,
-      midnightNewYork,
-    );
+    const end = show.start + show.duration;
+    // Shows running past midnight are cut off at the end of the guide.
+    const goesOver = end > minutesInDay;
+    const showWidth = (hourWidth / 60) * (Math.min(end, minutesInDay) - show.start);
 
     // Subtracting 1 so the borders with the next show don't overlap
-    const showLeft = ((hourWidth / 60) * diffInMinutes) - 1;
+    const showLeft = ((hourWidth / 60) * show.start) - 1;
 
-    const formattedStartTime = format(timezonedStart, 'HH:mm');
-    const formattedEndTime = format(timezonedEnd, 'HH:mm');
-    const formattedTime = `${formattedStartTime} - ${formattedEndTime}`;
+    const formattedTime = `${formatMinutes(show.start)} - ${formatMinutes(end)}`;
     const truncatedTime = showWidth > (hourWidth * 0.25) ? formattedTime : '...';
 
     return { showWidth, showLeft, goesOver, formattedTime, truncatedTime };

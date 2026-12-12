@@ -1,11 +1,8 @@
 import { useMemo } from 'react';
-import { useOutletContext } from 'react-router';
-
-import type { UIContext } from '@/app/routes/demos/layout';
 
 import { hourWidth } from './utils';
 
-function createLines(width?: number) {
+function createLines() {
   const lines = [];
 
   for (let i = 0; i < 48; i++) {
@@ -13,7 +10,7 @@ function createLines(width?: number) {
       <div
         key={i}
         className="absolute top-0 h-full w-px bg-gray-300/40"
-        style={{ left: `${((hourWidth / 2) * i) + (width && width >= 640 ? 150 : 100)}px` }}
+        style={{ left: `calc(var(--guide-offset) + ${(hourWidth / 2) * i}px)` }}
       >
       </div>,
     );
@@ -23,10 +20,8 @@ function createLines(width?: number) {
 }
 
 export default function HourLines() {
-  const { size } = useOutletContext<UIContext>();
-
   const lines = useMemo(() => {
-    return createLines(size?.width);
+    return createLines();
   }, []);
 
   return (

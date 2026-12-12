@@ -92,16 +92,17 @@ export const ZScheduleData = z.object({
 export type ScheduleData = z.infer<typeof ZScheduleData>;
 export type Network = z.infer<typeof ZNetwork>;
 
+// Kept small: every show is sent to the browser as loader data.
 const ZFormattedShow = z.object({
-  id: z.number(),
   name: z.string(),
-  startTime: z.string(),
-  endTime: z.string(),
+  // Minutes after midnight, New York time.
+  start: z.number(),
+  // Length in minutes.
   duration: z.number(),
 });
 export type FormattedShow = z.infer<typeof ZFormattedShow>;
 
-const ZFormattedNetwork = z.object({
+export const ZFormattedNetwork = z.object({
   id: z.string(),
   slug: z.string(),
   name: z.string().nullable().optional(),

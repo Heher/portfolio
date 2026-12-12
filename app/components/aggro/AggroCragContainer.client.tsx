@@ -46,9 +46,14 @@ export function ErrorBoundary() {
   );
 }
 
-export function AggroCragContainer() {
+type AggroCragContainerProps = {
+  // 'never' stops rendering frames, e.g. while the canvas is scrolled out of view.
+  frameloop?: 'always' | 'never';
+};
+
+export function AggroCragContainer({ frameloop = 'always' }: AggroCragContainerProps) {
   return (
-    <Canvas camera={{ position: [0, 0, 18], fov: 8 }} shadows>
+    <Canvas camera={{ position: [0, 0, 18], fov: 8 }} shadows frameloop={frameloop}>
       <EffectComposer>
         <Bloom mipmapBlur luminanceThreshold={1.1} />
         {/* <ToneMapping mode={ToneMappingMode.ACES_FILMIC} /> */}

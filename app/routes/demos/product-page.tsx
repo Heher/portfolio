@@ -1,13 +1,6 @@
-import { AggroCragContainer } from '@/app/components/aggro/AggroCragContainer.client';
-import { ClientOnly } from '@/app/components/ClientOnly';
+import { LazyAggroCrag } from '@/app/components/aggro/LazyAggroCrag';
 import { MainHeader, UIPageBody } from '@/app/components/demos/components';
 import Header from '@/app/components/demos/Header';
-
-import type { Route } from './+types/product-page';
-
-export const links: Route.LinksFunction = () => [
-  { href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Fraunces:opsz,wght@9..144,600&display=swap', rel: 'stylesheet' },
-];
 
 // export async function loader() {
 //   const tableData = createTableData(10);
@@ -60,7 +53,7 @@ export default function ProductPage() {
                   md:max-lg:size-80
                 "
                 >
-                  <ClientOnly>{() => <AggroCragContainer />}</ClientOnly>
+                  <LazyAggroCrag />
                 </div>
                 <div className="
                   flex max-w-87.5 flex-col justify-between
@@ -124,7 +117,7 @@ export default function ProductPage() {
                     sm:w-56
                   "
                 >
-                  <img src="/images/guts.jpeg" alt="Guy with guts" className="" />
+                  <img src="/images/guts.webp" alt="Guy with guts" width={672} height={676} loading="lazy" decoding="async" className="h-auto w-full" />
                 </a>
               </div>
             </div>
