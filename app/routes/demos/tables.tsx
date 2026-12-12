@@ -1,3 +1,5 @@
+import { domAnimation, LazyMotion } from 'motion/react';
+
 import { MainHeader, UIPageBody } from '@/app/components/demos/components';
 import Header from '@/app/components/demos/Header';
 import BasicTable from '@/app/components/demos/tables/BasicTable';
@@ -42,7 +44,9 @@ export default function TablesPage({ loaderData }: Route.ComponentProps) {
         "
       >
         <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center">
-          <BasicTable data={loaderData.data} />
+          <LazyMotion features={domAnimation}>
+            <BasicTable data={loaderData.data} />
+          </LazyMotion>
         </div>
       </UIPageBody>
     </div>
