@@ -34,6 +34,10 @@ export function startSentry() {
       httpBodies: [],
     },
 
+    // Microsoft's Outlook/Defender Safe Links scanner opens emailed links in a
+    // headless browser, and its own script rejects with this string. Not ours.
+    ignoreErrors: [/Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+/],
+
     // Finds the router after hydration, so loading late still traces navigations.
     integrations: [reactRouterTracingIntegration()],
     tracesSampleRate: environment === 'prod' ? 0.1 : 1.0,
