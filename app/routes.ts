@@ -22,6 +22,7 @@ export default [
       route('spotify', 'routes/board/spotify.tsx'),
       route('messages', 'routes/board/messages.tsx'),
     ]),
+    route('message', 'routes/board/message.ts'),
   ]),
   // ...prefix('trip', [
   //   layout('routes/trip/layout.tsx', [

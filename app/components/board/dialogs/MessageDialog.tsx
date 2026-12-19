@@ -48,7 +48,7 @@ export default function MessageDialog({ show, close }: MessageDialogProps) {
 
     fetcher.submit(
       { mode, pixels: JSON.stringify(pixels), text, align, textColor: color },
-      { method: 'post', action: '/board' },
+      { method: 'post', action: '/board/message' },
     );
 
     clear();
