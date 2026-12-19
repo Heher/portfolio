@@ -79,7 +79,7 @@ export async function action({ request }: Route.ActionArgs) {
 
   // console.log(messageData);
 
-  const response = await fetch('https://www.heher.casa/board', {
+  const response = await fetch(`${config.HEHER_SERVER_URL}/board`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
