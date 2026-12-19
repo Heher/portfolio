@@ -8,6 +8,8 @@ import { WebSocket, WebSocketServer } from 'ws';
 const BUILD_PATH = './build/server/index.js';
 const DEVELOPMENT = process.env.NODE_ENV === 'development';
 const PORT = Number.parseInt(process.env.PORT || '3000');
+// Heher-Server, reached over the tailnet. Keep the default in step with config.ts.
+const HEHER_SERVER_URL = process.env.HEHER_SERVER_URL || 'http://heher-server.springhare-armadillo.ts.net:8787';
 
 const app = express();
 
@@ -56,7 +58,8 @@ websocketServer.on('connection', (clientSocket) => {
     return;
   }
 
-  const upstreamUrl = new URL('wss://ws.heher.casa/ws');
+  const upstreamUrl = new URL('/ws', HEHER_SERVER_URL);
+  upstreamUrl.protocol = upstreamUrl.protocol === 'https:' ? 'wss:' : 'ws:';
   upstreamUrl.searchParams.set('token', token);
   const upstreamSocket = new WebSocket(upstreamUrl);
 
