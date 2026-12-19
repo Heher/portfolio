@@ -84,7 +84,11 @@ RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN \
   SENTRY_AUTH_TOKEN="$(cat /run/secrets/SENTRY_AUTH_TOKEN 2>/dev/null)" pnpm run build
 
 FROM base
+# Tailscale, so the board pages can reach Heher-Server on the tailnet (scripts/fly-start.sh).
+RUN apk add --no-cache iptables ip6tables
+COPY --from=docker.io/tailscale/tailscale:stable /usr/local/bin/tailscaled /usr/local/bin/tailscale /usr/local/bin/
 COPY ./package.json pnpm-lock.yaml pnpm-workspace.yaml server.mjs instrument.server.mjs /app/
+COPY scripts/fly-start.sh /app/scripts/
 COPY --from=production-dependencies-env /app/node_modules /app/node_modules
 COPY --from=build-env /app/build /app/build
 # Start node directly: `pnpm run start` adds a pnpm process and a dependency
@@ -94,4 +98,4 @@ ENV HOST=0.0.0.0
 ARG SENTRY_RELEASE
 ENV SENTRY_RELEASE=$SENTRY_RELEASE
 # Sentry must load before the app to instrument it.
-CMD ["node", "--import", "./instrument.server.mjs", "server.mjs"]
+CMD ["sh", "scripts/fly-start.sh"]

@@ -16,6 +16,8 @@ primary_region = 'iad'
   VITE_SENTRY_DSN = 'https://565d275f07889c317521bfc4245e3af5@o918579.ingest.us.sentry.io/4512579932520448'
   HOST = '0.0.0.0'
   PORT = '3000'
+  # Heher-Server's tailnet IP (see scripts/fly-start.sh)
+  HEHER_SERVER_URL = 'http://100.116.70.33:8787'
 
 [http_service]
   internal_port = 3000
@@ -30,4 +32,5 @@ primary_region = 'iad'
 [[vm]]
   cpu_kind = 'shared'
   cpus = 1
-  memory_mb = 256
+  # 512, not 256: tailscaled runs beside Node
+  memory_mb = 512

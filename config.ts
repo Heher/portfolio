@@ -17,4 +17,7 @@ export default {
   EMAIL_SENDER_USER: process.env.EMAIL_SENDER_USER,
   EMAIL_SENDER_PASS: process.env.EMAIL_SENDER_PASS,
   SERVER_TOKEN: process.env.SERVER_TOKEN,
+  // Heher-Server, reached over the tailnet. fly.toml sets its tailnet IP because the Fly machines
+  // keep Fly's DNS; this default (its MagicDNS name) works on any machine on the tailnet.
+  HEHER_SERVER_URL: process.env.HEHER_SERVER_URL || 'http://heher-server.springhare-armadillo.ts.net:8787',
 };
