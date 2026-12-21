@@ -8,7 +8,8 @@
 #
 # Each machine joins as an ephemeral node, which the tailnet deletes once it has been offline for a
 # while. The watchdog can't catch that: a machine resumed from suspend still reports Running after
-# its node is gone. That's why fly.toml stops idle machines instead of suspending them.
+# its node is gone. That's why prod (fly.toml) keeps its machine running, and beta
+# (fly-beta.toml) stops idle machines instead of suspending them.
 #
 # TS_AUTHKEY (a Fly secret) is a Tailscale OAuth client secret allowed to create keys for
 # tag:portfolio. A plain auth key carrying that tag works too, until it expires.
