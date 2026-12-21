@@ -2,10 +2,13 @@
 # Starts the site on Fly with Tailscale beside it, so the board pages can reach Heher-Server, which
 # is only on the tailnet.
 #
-# The site never waits on Tailscale: Tailscale connects in the background, and a watchdog logs it
-# back in whenever it isn't connected. That matters because each machine joins as an ephemeral
-# node, and the tailnet removes one that has been offline for a while, as a long-suspended machine
-# is. After that the first board request can fail while it logs back in, a few seconds at most.
+# The site never waits on Tailscale: Tailscale connects in the background, so the first board
+# request after a boot can fail while it logs in, a few seconds at most. A watchdog logs it back in
+# whenever tailscaled reports it isn't connected.
+#
+# Each machine joins as an ephemeral node, which the tailnet deletes once it has been offline for a
+# while. The watchdog can't catch that: a machine resumed from suspend still reports Running after
+# its node is gone. That's why fly.toml stops idle machines instead of suspending them.
 #
 # TS_AUTHKEY (a Fly secret) is a Tailscale OAuth client secret allowed to create keys for
 # tag:portfolio. A plain auth key carrying that tag works too, until it expires.
